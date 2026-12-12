@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural parameter zero represents length one. In that case subtracting either one or two gives the original cyclic index.",
+      "clause": "odd-length-and-word-domains",
+      "conclusion": "Every positive odd length corresponds to a natural parameter, so the universal dimension inequality covers the whole family asked about.",
+      "definitions": "The ambient words are functions from residue classes modulo the length to the binary field. The residue class operations implement the cyclic subscripts.",
+      "dependencies": "Natural numbers parametrize the lengths, and the residue class and function space structures provide cyclic indexing and pointwise zero.",
+      "hypotheses": "The mask must differ from the zero word. The tested word ranges through the entire function space in the support definition.",
+      "nonvacuity": "At each positive length the word supported at residue zero is nonzero. Both the zero word and the all-one word are possible trace inputs.",
+      "quantifiers": "The source quantifies over every positive odd length and every nonzero mask. Lean quantifies over every natural length parameter and every corresponding binary word.",
+      "scope_and_credit": "The ambient space and mask premise come from the Setup and Question paragraphs of ricardorr’s first revision and apply to the whole original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the two appearances of the tested bit in the second bit cancel. The first bit still refers to the same cyclic position.",
+      "clause": "cyclic-sign-matrices",
+      "conclusion": "At row zero both entries equal one. At row one the exponents at columns zero and one are the second bit and the sum of the two bits, respectively.",
+      "definitions": "The first bit is the previous word coordinate. The second bit is the sum of the current coordinate, the coordinate two positions back, and the mask bit.",
+      "dependencies": "The canonical representative of a residue modulo two provides the exponent for the entry of the Mathlib matrix over the integers.",
+      "hypotheses": "The exponent is computed in the binary field and represented as the integer zero or one. The sign itself is an integer power of minus one.",
+      "nonvacuity": "Every tested word yields a matrix at every index. Singular matrices are permitted as factors under the source definition.",
+      "quantifiers": "The formula applies at every cyclic index and every tested word for the fixed arbitrary mask. Row and column indices range over the two field elements.",
+      "scope_and_credit": "The displayed rows and the entrywise exponent both occur in ricardorr’s Setup paragraph. The target matches those entries for the full source problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the list contains one matrix, at index zero. The product and trace use the same order convention as at other lengths.",
+      "clause": "ordered-trace-and-support",
+      "conclusion": "The set comprehension captures the source support. In particular, the integer trace is tested before any field conversion, so nonzero even traces qualify.",
+      "definitions": "The list enumerates the matrices at the increasing representatives and multiplies them in that order before taking the integer trace.",
+      "dependencies": "The noncommutative list product and Mathlib matrix trace implement the literal source expression. The support definition uses this trace directly.",
+      "hypotheses": "The product allows singular factors and the trace is computed over the integers for all tested words. Support membership requires a nonzero trace.",
+      "nonvacuity": "At length one, the single nonzero mask and the all-one tested word give diagonal entries one and one. Their sum is two, giving a support element.",
+      "quantifiers": "The trace is defined for every tested word at the fixed length and mask. The support consists of the tested words with nonzero trace.",
+      "scope_and_credit": "Ricardorr defines the ordered product and support in the Setup paragraph. The Walsh formulation explains the motivation for the same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the bound is zero, and the corresponding codimension condition is automatic. Length three is also in the universal range.",
+      "clause": "affine-dimension-lower-bound",
+      "conclusion": "The length minus one equals twice the natural parameter. This is the lower side of the inequality for the affine direction dimension.",
+      "definitions": "The dimension of an affine span over the binary field is the finite rank of its linear direction space, which is the expression used in Lean.",
+      "dependencies": "The ambient binary word space has dimension the cycle length, which makes the bound equivalent to containment in no affine subspace of codimension at least two.",
+      "hypotheses": "The positive odd length and nonzero mask are the hypotheses. The support is induced by the trace formula on the whole binary word space.",
+      "nonvacuity": "The mask premise is attained at all permitted lengths and the required dimension is positive from length three onward. The source illustrates sharpness with its five-bit example.",
+      "quantifiers": "The inequality is required for every positive odd length and every nonzero mask, with the affine dimension computed for the support induced by that pair.",
+      "scope_and_credit": "Ricardorr asked for the inequality in the Question paragraph of the first revision. The fixed Trureturing theorem proves the bound over the entire quantified range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9de17b9b17aee64445e82bf4443032e36c3d975b0b11cbe1ab84890d313f150a",
+  "repository": "lean4human/L4H-20261212-042529-E5DE-OddCyclicSignTraceAffineSupportDimension",
+  "reviewer_operation": "site-review-tEeloxutRG-p30Q4927Q1fbNiRfou7VI_66q5ODBXQQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first MathOverflow revision contains one independent question. The four clauses account for the cyclic binary word domains, local sign matrices, ordered integer trace and nonzero support, and universal affine dimension bound. The codimension and constant-derivative formulations are equivalent statements of that same bound. The weaker estimate, finite computation, and five-bit example give context for the question. The frozen target implements the original Setup and affirmative inequality, and the cited Trureturing theorem proves it for the whole range.",
+  "source_digest": "3f1d386b346131f41911ed38ef35bbf9c5c724da3709bcf51a35c9915e2c7714",
+  "target_id": "proposition"
+}

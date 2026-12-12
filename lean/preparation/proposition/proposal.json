@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n$ is a positive odd integer, $b\\in \\mathbb F_2^n$ is nonzero, and $a$ ranges over all of $\\mathbb F_2^n$. All subscripts are taken modulo $n$.",
+      "id": "odd-length-and-word-domains",
+      "lean_fragment": "  ∀ m : ℕ, ∀ b : ZMod (2 * m + 1) → ZMod 2, b ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a,b\\in \\mathbb F_2^n$ and each cyclic index $k$, define the bits $g_k$ and $h_k$ in $\\mathbb F_2$ and form the integer matrix $A_k(a)$.\n\n$$\ng_k=a_{k-1},\\qquad h_k=a_k+a_{k-2}+b_k,\\qquad\nA_k(a)=\\begin{pmatrix}\n1 & 1\\\\\n(-1)^{h_k} & (-1)^{h_k+g_k}\n\\end{pmatrix}.\n$$",
+      "id": "cyclic-sign-matrices",
+      "lean_fragment": "    let sign (z : ZMod 2) : ℤ := (-1) ^ z.val\n    let sourceMatrix\n        (a : ZMod (2 * m + 1) → ZMod 2) (k : ZMod (2 * m + 1)) :\n        Matrix (ZMod 2) (ZMod 2) ℤ :=\n      fun s t => sign ((a k + a (k - 2) + b k) * s + a (k - 1) * s * t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the representatives $0,\\ldots,n-1$ in increasing order for the matrix product. Interpret the exponents as the integers zero and one. Define the trace and its support by the formulas below.\n\n$$\nW_b(a)=\\operatorname{Tr}\\bigl(A_0(a)A_1(a)\\cdots A_{n-1}(a)\\bigr),\n\\qquad \\operatorname{Supp}(b)=\\{a\\in\\mathbb F_2^n: W_b(a)\\ne 0\\}.\n$$",
+      "id": "ordered-trace-and-support",
+      "lean_fragment": "    let sourceTrace (a : ZMod (2 * m + 1) → ZMod 2) : ℤ :=\n      Matrix.trace\n        (List.ofFn (fun k : Fin (2 * m + 1) => sourceMatrix a (k.val : ZMod (2 * m + 1)))).prod\n    let support : Set (ZMod (2 * m + 1) → ZMod 2) :=\n      {a | sourceTrace a ≠ 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive odd $n$ and every nonzero $b\\in \\mathbb F_2^n$, does\n$$\n\\dim_{\\mathbb F_2}\\operatorname{aff}\\bigl(\\operatorname{Supp}(b)\\bigr)\\ge n-1\n$$\nhold? Equivalently, is it true that, for every such $n$ and $b$, no affine subspace of codimension at least two contains the support?",
+      "id": "affine-dimension-lower-bound",
+      "lean_fragment": "    2 * m ≤ Module.finrank (ZMod 2) (affineSpan (ZMod 2) support).direction",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1814d0afe56bb4592c8579f30a271536a87dc721",
+  "reading": {
+    "en": {
+      "contribution": "The source asks whether the affine dimension of the trace support is at least the cycle length minus one, for every positive odd length and every nonzero mask. The frozen statement encodes the ordered product of integer sign matrices and the affine dimension over the binary field.",
+      "credit": "MathOverflow user ricardorr posed the question in the first revision of question 512655 in 2026. Trureturing proved the full lower bound in the cited Rank assembly theorem.",
+      "motivation": "The ordered cyclic trace is a Walsh coefficient of a component of the inverse of the Keccak chi map on odd-length binary words. The affine hull of the nonzero coefficients reflects the dimension of the constant-derivative space of that component.",
+      "statement": "For $a,b\\in \\mathbb F_2^n$ and each cyclic index $k$, define the bits $g_k$ and $h_k$ in $\\mathbb F_2$ and form the integer matrix $A_k(a)$.\n\n$$\ng_k=a_{k-1},\\qquad h_k=a_k+a_{k-2}+b_k,\\qquad\nA_k(a)=\\begin{pmatrix}\n1 & 1\\\\\n(-1)^{h_k} & (-1)^{h_k+g_k}\n\\end{pmatrix}.\n$$\n\nUse the representatives $0,\\ldots,n-1$ in increasing order for the matrix product. Interpret the exponents as the integers zero and one. Define the trace and its support by the formulas below.\n\n$$\nW_b(a)=\\operatorname{Tr}\\bigl(A_0(a)A_1(a)\\cdots A_{n-1}(a)\\bigr),\n\\qquad \\operatorname{Supp}(b)=\\{a\\in\\mathbb F_2^n: W_b(a)\\ne 0\\}.\n$$\n\nFor every positive odd $n$ and every nonzero $b\\in \\mathbb F_2^n$, does\n$$\n\\dim_{\\mathbb F_2}\\operatorname{aff}\\bigl(\\operatorname{Supp}(b)\\bigr)\\ge n-1\n$$\nhold? Equivalently, is it true that, for every such $n$ and $b$, no affine subspace of codimension at least two contains the support?",
+      "title": "Affine dimension of the support of an odd cyclic sign-matrix trace"
+    },
+    "zh": {
+      "contribution": "原问题询问每个正奇数长度和每个非零掩码对应的迹支撑集，其仿射维数是否至少为循环长度减一。冻结陈述按指定顺序在整数环中相乘符号矩阵，并在二元域上计算支撑集的仿射维数。",
+      "credit": "MathOverflow 用户 ricardorr 于 2026 年在第 512655 号问题的首版提出此问。所引的 Trureturing 秩界组装定理证明了完整下界。",
+      "motivation": "有序循环矩阵乘积的迹是 Keccak 的 chi 映射在奇数长度二元字上的逆映射分量的沃尔什系数。非零系数的仿射包反映了该分量的常导数方向空间的维数。",
+      "statement": "对 $a,b\\in \\mathbb F_2^n$ 和每个循环下标 $k$，在 $\\mathbb F_2$ 中定义 $g_k$ 和 $h_k$，并构造如下整数矩阵 $A_k(a)$。\n\n$$\ng_k=a_{k-1},\\qquad h_k=a_k+a_{k-2}+b_k,\\qquad\nA_k(a)=\\begin{pmatrix}\n1 & 1\\\\\n(-1)^{h_k} & (-1)^{h_k+g_k}\n\\end{pmatrix}.\n$$\n\n矩阵按代表元 $0,\\ldots,n-1$ 的递增顺序相乘。指数取整数零或一。定义该乘积的迹和它的支撑集如下。\n\n$$\nW_b(a)=\\operatorname{Tr}\\bigl(A_0(a)A_1(a)\\cdots A_{n-1}(a)\\bigr),\n\\qquad \\operatorname{Supp}(b)=\\{a\\in\\mathbb F_2^n: W_b(a)\\ne 0\\}.\n$$\n\n对每个正奇数 $n$ 和每个非零的 $b\\in \\mathbb F_2^n$，是否恒有\n$$\n\\dim_{\\mathbb F_2}\\operatorname{aff}\\bigl(\\operatorname{Supp}(b)\\bigr)\\ge n-1\n$$\n？等价地，是否对每组这样的 $n,b$，都不存在余维至少为二且包含该支撑集的仿射子空间？",
+      "title": "奇数长度循环符号矩阵迹的支撑集仿射维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042529-E5DE-OddCyclicSignTraceAffineSupportDimension",
+  "review_scope": {
+    "boundary_cases": "The zero natural parameter gives length one. Repeated cyclic indices identify the same position, and the required lower bound is zero.",
+    "correspondence": {
+      "conclusion": "The dimension of the direction of the affine span over the field with two elements is at least twice the natural length parameter, which is the cycle length minus one.",
+      "correspondence": "The four binary row and column pairs give the displayed entries. The list of matrices follows the increasing representatives, and the integer trace and its support have the source definitions.",
+      "definitions": "The two cyclic bits give the exponent for each binary row and column of the integer matrix. The ordered integer product and its trace define the subset of binary words with nonzero trace.",
+      "hypotheses": "Every positive odd length occurs as twice a natural number plus one. The mask is a nonzero binary word and the tested word varies through the whole binary word space.",
+      "reviewer": "site-review-tEeloxutRG-p30Q4927Q1fbNiRfou7VI_66q5ODBXQQ",
+      "scope": "The target formalizes the affirmative inequality in the original Question paragraph. The codimension and inverse-component formulations describe the same question.",
+      "source_statement": "The Question paragraph of ricardorr’s first MathOverflow revision asks whether the affine dimension is at least the cycle length minus one for every odd length and every nonzero mask."
+    },
+    "dependencies": "Mathlib supplies the residue rings, ordered list products, matrix trace, affine span, and dimension. The proof citation uses the pinned Trureturing theorem with the same matrix, trace, and support.",
+    "domains": "Indices are residue classes modulo the positive odd length. Word coordinates and exponents lie in the binary field, the matrix entries and trace lie in the integers, and dimension is a natural number.",
+    "nonvacuity": "At every allowed length the word supported at position zero satisfies the nonzero mask premise. At length one the all-one tested word for that mask has integer trace two.",
+    "preparer": "site-publication-1814d0afe56bb4592c8579f30a271536a87dc721",
+    "reviewer": "site-review-tEeloxutRG-p30Q4927Q1fbNiRfou7VI_66q5ODBXQQ",
+    "source_sha256": "3f1d386b346131f41911ed38ef35bbf9c5c724da3709bcf51a35c9915e2c7714",
+    "target_digest": "864d2b8869d404403145d9c02ec6aeef240872895d9822ef5ef9d0e6a7ac13c0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "ricardorr"
+    ],
+    "locator": "MathOverflow question 512655, first revision, under the Question heading, in the paragraph asking for the lower bound on the affine dimension of the trace support.",
+    "path": "README.md",
+    "prior_credit": "ricardorr posed the original question. Trureturing proves the full bound for every nonzero mask at every positive odd cycle length.",
+    "revision": "1814d0afe56bb4592c8579f30a271536a87dc721",
+    "sha256": "3f1d386b346131f41911ed38ef35bbf9c5c724da3709bcf51a35c9915e2c7714"
+  },
+  "source_digest": "3f1d386b346131f41911ed38ef35bbf9c5c724da3709bcf51a35c9915e2c7714",
+  "sources": {
+    "README.md": {
+      "sha256": "3f1d386b346131f41911ed38ef35bbf9c5c724da3709bcf51a35c9915e2c7714"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∀ b : ZMod (2 * m + 1) → ZMod 2, b ≠ 0 →\n    let sign (z : ZMod 2) : ℤ := (-1) ^ z.val\n    let sourceMatrix\n        (a : ZMod (2 * m + 1) → ZMod 2) (k : ZMod (2 * m + 1)) :\n        Matrix (ZMod 2) (ZMod 2) ℤ :=\n      fun s t => sign ((a k + a (k - 2) + b k) * s + a (k - 1) * s * t)\n    let sourceTrace (a : ZMod (2 * m + 1) → ZMod 2) : ℤ :=\n      Matrix.trace\n        (List.ofFn (fun k : Fin (2 * m + 1) => sourceMatrix a (k.val : ZMod (2 * m + 1)))).prod\n    let support : Set (ZMod (2 * m + 1) → ZMod 2) :=\n      {a | sourceTrace a ≠ 0}\n    2 * m ≤ Module.finrank (ZMod 2) (affineSpan (ZMod 2) support).direction\n",
+    "state": "preparing",
+    "target_digest": "864d2b8869d404403145d9c02ec6aeef240872895d9822ef5ef9d0e6a7ac13c0"
+  },
+  "target_id": "proposition"
+}
