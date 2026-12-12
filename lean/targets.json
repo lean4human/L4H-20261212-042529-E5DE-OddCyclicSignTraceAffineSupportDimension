@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-042529-E5DE-OddCyclicSignTraceAffineSupportDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $a,b\\in \\mathbb F_2^n$ and each cyclic index $k$, define the bits $g_k$ and $h_k$ in $\\mathbb F_2$ and form the integer matrix $A_k(a)$.\n\n$$\ng_k=a_{k-1},\\qquad h_k=a_k+a_{k-2}+b_k,\\qquad\nA_k(a)=\\begin{pmatrix}\n1 & 1\\\\\n(-1)^{h_k} & (-1)^{h_k+g_k}\n\\end{pmatrix}.\n$$\n\nUse the representatives $0,\\ldots,n-1$ in increasing order for the matrix product. Interpret the exponents as the integers zero and one. Define the trace and its support by the formulas below.\n\n$$\nW_b(a)=\\operatorname{Tr}\\bigl(A_0(a)A_1(a)\\cdots A_{n-1}(a)\\bigr),\n\\qquad \\operatorname{Supp}(b)=\\{a\\in\\mathbb F_2^n: W_b(a)\\ne 0\\}.\n$$\n\nFor every positive odd $n$ and every nonzero $b\\in \\mathbb F_2^n$, does\n$$\n\\dim_{\\mathbb F_2}\\operatorname{aff}\\bigl(\\operatorname{Supp}(b)\\bigr)\\ge n-1\n$$\nhold? Equivalently, is it true that, for every such $n$ and $b$, no affine subspace of codimension at least two contains the support?",
+          "title": "Affine dimension of the support of an odd cyclic sign-matrix trace",
+          "value": "The question links the trace of an ordered integer matrix product to the affine geometry of the support of a Boolean Fourier transform. The bound limits the number of independent affine constraints on the support to one."
+        },
+        "zh": {
+          "statement": "对 $a,b\\in \\mathbb F_2^n$ 和每个循环下标 $k$，在 $\\mathbb F_2$ 中定义 $g_k$ 和 $h_k$，并构造如下整数矩阵 $A_k(a)$。\n\n$$\ng_k=a_{k-1},\\qquad h_k=a_k+a_{k-2}+b_k,\\qquad\nA_k(a)=\\begin{pmatrix}\n1 & 1\\\\\n(-1)^{h_k} & (-1)^{h_k+g_k}\n\\end{pmatrix}.\n$$\n\n矩阵按代表元 $0,\\ldots,n-1$ 的递增顺序相乘。指数取整数零或一。定义该乘积的迹和它的支撑集如下。\n\n$$\nW_b(a)=\\operatorname{Tr}\\bigl(A_0(a)A_1(a)\\cdots A_{n-1}(a)\\bigr),\n\\qquad \\operatorname{Supp}(b)=\\{a\\in\\mathbb F_2^n: W_b(a)\\ne 0\\}.\n$$\n\n对每个正奇数 $n$ 和每个非零的 $b\\in \\mathbb F_2^n$，是否恒有\n$$\n\\dim_{\\mathbb F_2}\\operatorname{aff}\\bigl(\\operatorname{Supp}(b)\\bigr)\\ge n-1\n$$\n？等价地，是否对每组这样的 $n,b$，都不存在余维至少为二且包含该支撑集的仿射子空间？",
+          "title": "奇数长度循环符号矩阵迹的支撑集仿射维数",
+          "value": "该问题将有序整数矩阵乘积的迹与布尔函数傅里叶变换支撑集的仿射几何联系起来。该下界意味着支撑集至多满足一个独立的仿射约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "ricardorr"
+        ],
+        "locator": "MathOverflow question 512655, first revision, under the Question heading, in the paragraph asking for the lower bound on the affine dimension of the trace support.",
+        "path": "README.md",
+        "prior_credit": "ricardorr posed the original question. Trureturing proves the full bound for every nonzero mask at every positive odd cycle length.",
+        "revision": "1814d0afe56bb4592c8579f30a271536a87dc721",
+        "sha256": "3f1d386b346131f41911ed38ef35bbf9c5c724da3709bcf51a35c9915e2c7714"
+      },
+      "state": "preparing",
+      "target_digest": "864d2b8869d404403145d9c02ec6aeef240872895d9822ef5ef9d0e6a7ac13c0"
+    }
+  }
 }
