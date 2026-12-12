@@ -24,6 +24,30 @@
           "value": "该问题将有序整数矩阵乘积的迹与布尔函数傅里叶变换支撑集的仿射几何联系起来。该下界意味着支撑集至多满足一个独立的仿射约束。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero natural parameter gives length one. Repeated cyclic indices identify the same position, and the required lower bound is zero.",
+        "correspondence": {
+          "conclusion": "The dimension of the direction of the affine span over the field with two elements is at least twice the natural length parameter, which is the cycle length minus one.",
+          "correspondence": "The four binary row and column pairs give the displayed entries. The list of matrices follows the increasing representatives, and the integer trace and its support have the source definitions.",
+          "definitions": "The two cyclic bits give the exponent for each binary row and column of the integer matrix. The ordered integer product and its trace define the subset of binary words with nonzero trace.",
+          "hypotheses": "Every positive odd length occurs as twice a natural number plus one. The mask is a nonzero binary word and the tested word varies through the whole binary word space.",
+          "reviewer": "site-review-tEeloxutRG-p30Q4927Q1fbNiRfou7VI_66q5ODBXQQ",
+          "scope": "The target formalizes the affirmative inequality in the original Question paragraph. The codimension and inverse-component formulations describe the same question.",
+          "source_statement": "The Question paragraph of ricardorr’s first MathOverflow revision asks whether the affine dimension is at least the cycle length minus one for every odd length and every nonzero mask."
+        },
+        "dependencies": "Mathlib supplies the residue rings, ordered list products, matrix trace, affine span, and dimension. The proof citation uses the pinned Trureturing theorem with the same matrix, trace, and support.",
+        "domains": "Indices are residue classes modulo the positive odd length. Word coordinates and exponents lie in the binary field, the matrix entries and trace lie in the integers, and dimension is a natural number.",
+        "evidence": {
+          "audit_sha256": "c85d7a91641e050c92f84355f967bbb6acb2a17ebbecc783408efe7bdecbcb23",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9de17b9b17aee64445e82bf4443032e36c3d975b0b11cbe1ab84890d313f150a"
+        },
+        "nonvacuity": "At every allowed length the word supported at position zero satisfies the nonzero mask premise. At length one the all-one tested word for that mask has integer trace two.",
+        "preparer": "site-publication-1814d0afe56bb4592c8579f30a271536a87dc721",
+        "reviewer": "site-review-tEeloxutRG-p30Q4927Q1fbNiRfou7VI_66q5ODBXQQ",
+        "source_sha256": "3f1d386b346131f41911ed38ef35bbf9c5c724da3709bcf51a35c9915e2c7714",
+        "target_digest": "864d2b8869d404403145d9c02ec6aeef240872895d9822ef5ef9d0e6a7ac13c0"
+      },
       "source": {
         "authors": [
           "ricardorr"
@@ -34,7 +58,7 @@
         "revision": "1814d0afe56bb4592c8579f30a271536a87dc721",
         "sha256": "3f1d386b346131f41911ed38ef35bbf9c5c724da3709bcf51a35c9915e2c7714"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "864d2b8869d404403145d9c02ec6aeef240872895d9822ef5ef9d0e6a7ac13c0"
     }
   }
